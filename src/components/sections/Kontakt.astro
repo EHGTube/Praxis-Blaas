@@ -1,0 +1,31 @@
+---
+import { praxis } from '../../lib/praxis.js';
+import kontakt from '../../content/seiten/kontakt.json';
+---
+
+<section class="row" id="kontakt">
+	<div class="row-head">
+		<h2>{kontakt.titel}</h2>
+		{kontakt.untertitel && <p>{kontakt.untertitel}</p>}
+	</div>
+	<div class="row-body contact">
+		<div class="item">
+			<h3>{kontakt.anschriftLabel}</h3>
+			<address>{praxis.name}<br />{praxis.street}<br />{praxis.city}</address>
+			<p><a href={praxis.map} target="_blank" rel="noopener">{kontakt.karteLink}</a></p>
+		</div>
+		<div class="item">
+			<h3>{kontakt.telefonLabel}</h3>
+			<p class="big"><a href={praxis.phoneHref}>{praxis.phone}</a></p>
+			{kontakt.telefonHinweis && <p class="muted">{kontakt.telefonHinweis}</p>}
+		</div>
+		<div class="item">
+			<h3>{kontakt.berufsbezeichnungLabel}</h3>
+			<p>{kontakt.berufsbezeichnung}</p>
+			<p class="muted">
+				{kontakt.kammerLabel} <a href={kontakt.kammer.url} target="_blank" rel="noopener">{kontakt.kammer.name}</a><br />
+				{kontakt.kvLabel} <a href={kontakt.kv.url} target="_blank" rel="noopener">{kontakt.kv.name}</a>
+			</p>
+		</div>
+	</div>
+</section>

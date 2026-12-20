@@ -1,0 +1,13 @@
+{
+  "titel": "Aktuelles",
+  "untertitel": "Schließzeiten und Vertretung",
+  "meldungen": [],
+  "notfallTitel": "Notfälle außerhalb der Sprechzeiten",
+  "notfallText": "Wählen Sie die Nummer des ärztlichen Bereitschaftsdienstes oder wenden Sie sich an die Notfallambulanzen der Krankenhäuser in Regensburg.",
+  "schliesszeitLabel": "Schließzeit",
+  "schliesszeitTitel": "Praxis geschlossen vom",
+  "vertretungVor": "Die Vertretung übernimmt die",
+  "vertretungTelefon": "Telefon",
+  "vertretungNach": "Bitte melden Sie sich dort telefonisch an.",
+  "keineHinweise": "Derzeit gibt es keine aktuellen Hinweise."
+}

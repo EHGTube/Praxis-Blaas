@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: EHGTube/Praxis-Blaas
+  branch: master
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: praxisdaten
+    label: Praxisdaten
+    files:
+      - name: allgemein
+        label: Menü, Sprechzeiten-Schild, Statuszeile, Fußzeile
+        file: src/content/allgemein.json
+        fields:
+          - { name: seitentitel, label: Titel im Browser-Tab, widget: string }
+          - name: abschnitte
+            label: Reihenfolge der Abschnitte
+            hint: "Ziehen zum Umsortieren. Entfernen = Abschnitt ausblenden. Der Einstieg mit Sprechzeiten bleibt immer oben."
+            widget: list
+            field:
+              name: abschnitt
+              label: Abschnitt
+              widget: select
+              options:
+                - { label: Aktuelles, value: aktuelles }
+                - { label: Behandlungsangebot, value: behandlungen }
+                - { label: Service, value: service }
+                - { label: Notfall, value: notfall }
+                - { label: Kontakt, value: kontakt }
+          - name: menue
+            label: Menüpunkte
+            widget: list
+            summary: "{{fields.text}}"
+            fields:
+              - { name: text, label: Text, widget: string }
+              - name: ziel
+                label: Ziel
+                widget: select
+                options:
+                  - { label: Aktuelles, value: "/#aktuelles" }
+                  - { label: Behandlungen, value: "/#behandlungen" }
+                  - { label: Service, value: "/#service" }
+                  - { label: Notfall, value: "/#notfall" }
+                  - { label: Kontakt, value: "/#kontakt" }
+                  - { label: Impressum, value: "/impressum" }
+                  - { label: Datenschutz, value: "/datenschutz" }
+          - { name: menueKnopf, label: Text des Menü-Knopfs (Handy), widget: string }
+          - name: schild
+            label: Sprechzeiten-Schild
+            widget: object
+            fields:
+              - { name: untertitel, label: Untertitel unter dem Namen, widget: string }
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: geschlossen, label: "Wort für geschlossene Tage (z. B. geschlossen)", widget: string }
+              - { name: und, label: "Verbindungswort (z. B. und)", widget: string }
+              - { name: heute, label: "Markierung für heute (z. B. heute)", widget: string }
+          - name: status
+            label: Statuszeile im Kopf
+            widget: object
+            hint: "Platzhalter: {zeit}, {tag}, {datum} werden automatisch ersetzt"
+            fields:
+              - { name: geoeffnetBis, label: Geöffnet, widget: string }
+              - { name: heuteAb, label: "Geschlossen, öffnet heute noch", widget: string }
+              - { name: morgenAb, label: "Geschlossen, öffnet morgen", widget: string }
+              - { name: spaeterAb, label: "Geschlossen, öffnet später", widget: string }
+              - { name: urlaubBis, label: Während der Schließzeit, widget: string }
+              - { name: geschlossen, label: Geschlossen (ohne nächsten Termin), widget: string }
+          - { name: fussNotfall, label: Überschrift Notfall in der Fußzeile, widget: string }
+          - name: format
+            label: Formatierung
+            widget: object
+            fields:
+              - { name: trenner, label: "Zeichen zwischen Zeiten und Daten (z. B. – oder bis)", widget: string }
+              - { name: copyright, label: Copyright-Zeile in der Fußzeile, widget: string, hint: "{jahr} wird durch das aktuelle Jahr ersetzt" }
+
+      - name: praxis
+        label: Praxis, Sprechzeiten, Schließzeit, Notfall
+        file: src/content/praxis.json
+        fields:
+          - name: praxis
+            label: Praxis
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: titel, label: Berufsbezeichnung, widget: string }
+              - { name: strasse, label: Straße, widget: string }
+              - { name: ort, label: PLZ und Ort, widget: string }
+              - { name: telefon, label: Telefon, widget: string, hint: "Format: 0941 / 561672" }
+              - { name: logo, label: Logo, widget: image, required: false, hint: "Leer lassen = Name als Text" }
+
+          - name: schliesszeit
+            label: Schließzeit / Urlaub
+            widget: object
+            fields:
+              - { name: aktiv, label: Hinweis auf der Website anzeigen, widget: boolean, default: false }
+              - { name: von, label: Geschlossen von, widget: datetime, type: date, required: false }
+              - { name: bis, label: Geschlossen bis einschließlich, widget: datetime, type: date, required: false }
+              - { name: vertretung, label: Vertretung, widget: string, required: false }
+              - { name: vertretungTelefon, label: Telefon der Vertretung, widget: string, required: false }
+
+          - name: sprechzeiten
+            label: Sprechzeiten
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.tag}}"
+            fields:
+              - { name: tag, label: Wochentag, widget: string }
+              - name: zeiten
+                label: Zeiten (leer lassen = geschlossen)
+                widget: list
+                required: false
+                summary: "{{fields.von}} – {{fields.bis}}"
+                fields:
+                  - { name: von, label: Von, widget: datetime, type: time }
+                  - { name: bis, label: Bis, widget: datetime, type: time }
+
+          - name: notfall
+            label: Notfallnummern
+            widget: list
+            summary: "{{fields.telefon}} {{fields.bezeichnung}}"
+            fields:
+              - { name: bezeichnung, label: Bezeichnung, widget: string }
+              - { name: telefon, label: Telefon, widget: string }
+
+  - name: seiten
+    label: Abschnitte der Website
+    files:
+      - name: startseite
+        label: Startseite
+        file: src/content/seiten/startseite.json
+        fields:
+          - { name: titel, label: Überschrift, widget: string }
+          - { name: einleitung, label: Einleitung, widget: text }
+          - { name: anrufen, label: "Text im Anruf-Knopf (vor der Nummer)", widget: string }
+          - { name: anfahrt, label: Text im Anfahrt-Knopf, widget: string }
+          - name: behandlungen
+            label: Behandlungsangebot
+            widget: object
+            fields:
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: einleitung, label: Einleitung, widget: text, required: false }
+              - name: liste
+                label: Behandlungen
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: beschreibung, label: Beschreibung, widget: text, required: false }
+
+      - name: aktuelles
+        label: Aktuelles
+        file: src/content/seiten/aktuelles.json
+        fields:
+          - { name: titel, label: Überschrift, widget: string }
+          - { name: untertitel, label: Untertitel, widget: string, required: false }
+          - name: meldungen
+            label: Meldungen
+            widget: list
+            required: false
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Text, widget: text, hint: "Leerzeile = neuer Absatz" }
+          - { name: schliesszeitLabel, label: Kleine Überschrift Schließzeit, widget: string }
+          - { name: schliesszeitTitel, label: "Text vor den Daten (z. B. Praxis geschlossen vom)", widget: string }
+          - { name: vertretungVor, label: Text vor dem Namen der Vertretung, widget: string }
+          - { name: vertretungTelefon, label: Wort vor der Telefonnummer der Vertretung, widget: string }
+          - { name: vertretungNach, label: Satz nach der Vertretung, widget: string }
+          - { name: keineHinweise, label: Text wenn es nichts Aktuelles gibt, widget: string }
+          - { name: notfallTitel, label: Überschrift Notfall, widget: string }
+          - { name: notfallText, label: Text Notfall, widget: text }
+
+      - name: kontakt
+        label: Kontakt
+        file: src/content/seiten/kontakt.json
+        fields:
+          - { name: titel, label: Überschrift, widget: string }
+          - { name: untertitel, label: Untertitel, widget: string, required: false }
+          - { name: anschriftLabel, label: Überschrift Anschrift, widget: string }
+          - { name: karteLink, label: Text des Karten-Links, widget: string }
+          - { name: telefonLabel, label: Überschrift Telefon, widget: string }
+          - { name: telefonHinweis, label: Hinweis unter Telefon, widget: text, required: false }
+          - { name: berufsbezeichnungLabel, label: Überschrift Berufsbezeichnung, widget: string }
+          - { name: kammerLabel, label: Text vor der Kammer, widget: string }
+          - { name: kvLabel, label: Text vor der KV, widget: string }
+          - { name: berufsbezeichnung, label: Berufsbezeichnung, widget: string }
+          - name: kammer
+            label: Ärztekammer
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: Website, widget: string }
+          - name: kv
+            label: Kassenärztliche Vereinigung
+            widget: object
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: url, label: Website, widget: string }
+
+      - name: service
+        label: Service
+        file: src/content/seiten/service.json
+        fields:
+          - { name: titel, label: Überschrift, widget: string }
+          - { name: untertitel, label: Untertitel, widget: string, required: false }
+          - name: abschnitte
+            label: Abschnitte
+            widget: list
+            summary: "{{fields.titel}}"
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Text, widget: text, hint: "Leerzeile = neuer Absatz" }
+              - { name: linkText, label: Link-Text, widget: string, required: false }
+              - { name: linkZiel, label: "Link-Ziel (z. B. #aktuelles)", widget: string, required: false }
+
+      - name: rechtliches
+        label: Impressum & Datenschutz
+        file: src/content/seiten/rechtliches.json
+        fields:
+          - { name: impressumTitel, label: Überschrift Impressum, widget: string }
+          - { name: impressum, label: Impressum, widget: text, hint: "Leerzeile = neuer Absatz" }
+          - { name: datenschutzTitel, label: Überschrift Datenschutz, widget: string }
+          - { name: datenschutz, label: Datenschutz, widget: text, hint: "Leerzeile = neuer Absatz" }

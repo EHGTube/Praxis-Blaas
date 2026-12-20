@@ -1,0 +1,32 @@
+---
+import { closure, paras } from '../../lib/praxis.js';
+import aktuelles from '../../content/seiten/aktuelles.json';
+const meldungen = aktuelles.meldungen ?? [];
+---
+
+<section class="row" id="aktuelles">
+	<div class="row-head">
+		<h2>{aktuelles.titel}</h2>
+		{aktuelles.untertitel && <p>{aktuelles.untertitel}</p>}
+	</div>
+	<div class="row-body">
+		{closure ? (
+			<div class="notice">
+				<span class="notice-label">{aktuelles.schliesszeitLabel}</span>
+				<span class="notice-title">{aktuelles.schliesszeitTitel} <span class="num">{closure.label}</span></span>
+				<p>
+					{aktuelles.vertretungVor} {closure.deputy}, {aktuelles.vertretungTelefon} <a href={closure.deputyHref}>{closure.deputyPhone}</a>.
+					{aktuelles.vertretungNach}
+				</p>
+			</div>
+		) : (
+			meldungen.length === 0 && <p class="muted">{aktuelles.keineHinweise}</p>
+		)}
+		{meldungen.map((m) => (
+			<article class="item">
+				<h3>{m.titel}</h3>
+				{paras(m.text).map((t) => <p>{t}</p>)}
+			</article>
+		))}
+	</div>
+</section>

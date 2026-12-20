@@ -1,0 +1,28 @@
+{
+  "titel": "Praxis für Psychiatrie und Psychotherapie in der Regensburger Altstadt",
+  "einleitung": "Hier finden Sie Sprechzeiten, aktuelle Hinweise und den Weg zu uns.",
+  "behandlungen": {
+    "titel": "Behandlungsangebot",
+    "einleitung": "Platzhalter: Die folgenden Punkte sind Beispiele und werden durch das tatsächliche Angebot der Praxis ersetzt.",
+    "liste": [
+      {
+        "name": "Psychiatrische Diagnostik",
+        "beschreibung": "Platzhalter für eine kurze Beschreibung in ein bis zwei Sätzen."
+      },
+      {
+        "name": "Medikamentöse Behandlung",
+        "beschreibung": "Platzhalter für eine kurze Beschreibung in ein bis zwei Sätzen."
+      },
+      {
+        "name": "Psychotherapeutische Gespräche",
+        "beschreibung": "Platzhalter für eine kurze Beschreibung in ein bis zwei Sätzen."
+      },
+      {
+        "name": "Begleitung in Krisen",
+        "beschreibung": "Platzhalter für eine kurze Beschreibung in ein bis zwei Sätzen."
+      }
+    ]
+  },
+  "anrufen": "Anrufen:",
+  "anfahrt": "Anfahrt"
+}

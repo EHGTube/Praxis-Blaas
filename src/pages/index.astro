@@ -1,16 +1,65 @@
 ---
+import Base from '../layouts/Base.astro';
+import HoursPlate from '../components/HoursPlate.astro';
+import Aktuelles from '../components/sections/Aktuelles.astro';
+import Behandlungen from '../components/sections/Behandlungen.astro';
+import Service from '../components/sections/Service.astro';
+import Notfall from '../components/sections/Notfall.astro';
+import Kontakt from '../components/sections/Kontakt.astro';
+import { praxis, texte } from '../lib/praxis.js';
+import start from '../content/seiten/startseite.json';
+
+// Order (and visibility) of the sections below the intro comes from the CMS
+const sections = { aktuelles: Aktuelles, behandlungen: Behandlungen, service: Service, notfall: Notfall, kontakt: Kontakt };
+const order = texte.abschnitte.filter((id) => sections[id]);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base>
+	<section class="intro">
+		<div>
+			<h1>{start.titel}</h1>
+			<p class="lead">
+				{praxis.name}, {praxis.title}, {praxis.street}, {praxis.city}.
+				{start.einleitung}
+			</p>
+			<div class="actions">
+				<a class="btn" href={praxis.phoneHref}>{start.anrufen} {praxis.phone}</a>
+				<a class="btn btn-quiet" href="#kontakt">{start.anfahrt}</a>
+			</div>
+		</div>
+		<HoursPlate />
+	</section>
+
+	{order.map((id) => {
+		const Section = sections[id];
+		return <Section />;
+	})}
+</Base>
+
+<style is:global>
+	.intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: center; padding-bottom: 80px; }
+	.lead { font-size: 18px; line-height: 1.6; color: var(--text-2); margin: 20px 0 32px; max-width: 34rem; }
+	.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+	/* Every section: heading on the left, content on the right */
+	.row { display: grid; grid-template-columns: 1fr 1.5fr; gap: 64px; padding: 64px 0; border-top: 1px solid var(--line); }
+	.row-head p { color: var(--text-2); margin-top: 16px; max-width: 24rem; }
+	.row-body { margin: 0; }
+	.item { padding: 20px 0; border-top: 1px solid var(--line); }
+	.item:first-child { border-top: 0; padding-top: 4px; }
+	.item h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+	.item p { color: var(--text-2); }
+	.item p:last-child { margin-bottom: 0; }
+	.notice { margin-bottom: 20px; }
+	.notice p { margin: 8px 0 0; color: var(--text-2); }
+	.tel-list li:first-child { padding-top: 4px; }
+	.contact h3 { font-family: var(--font-sans), system-ui, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); }
+	address { font-style: normal; font-size: 18px; line-height: 1.6; margin-bottom: 12px; }
+	.big { font-size: 24px; font-variant-numeric: tabular-nums; }
+	.big a { text-decoration: none; }
+
+	@media (max-width: 860px) {
+		.intro { grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; }
+		.row { grid-template-columns: 1fr; gap: 24px; padding: 48px 0; }
+	}
+</style>

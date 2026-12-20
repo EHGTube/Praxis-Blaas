@@ -1,0 +1,53 @@
+{
+  "seitentitel": "Dr. med. Lore Blaas, Psychiatrie und Psychotherapie Regensburg",
+  "abschnitte": [
+    "aktuelles",
+    "behandlungen",
+    "service",
+    "notfall",
+    "kontakt"
+  ],
+  "menue": [
+    {
+      "text": "Aktuelles",
+      "ziel": "/#aktuelles"
+    },
+    {
+      "text": "Behandlungen",
+      "ziel": "/#behandlungen"
+    },
+    {
+      "text": "Service",
+      "ziel": "/#service"
+    },
+    {
+      "text": "Notfall",
+      "ziel": "/#notfall"
+    },
+    {
+      "text": "Kontakt",
+      "ziel": "/#kontakt"
+    }
+  ],
+  "menueKnopf": "Menü",
+  "schild": {
+    "untertitel": "Psychiatrie und Psychotherapie",
+    "titel": "Sprechzeiten",
+    "geschlossen": "geschlossen",
+    "und": "und",
+    "heute": "heute"
+  },
+  "status": {
+    "geoeffnetBis": "Jetzt geöffnet bis {zeit} Uhr",
+    "heuteAb": "Geschlossen, heute wieder ab {zeit} Uhr",
+    "morgenAb": "Geschlossen, wieder morgen ab {zeit} Uhr",
+    "spaeterAb": "Geschlossen, wieder am {tag} ab {zeit} Uhr",
+    "urlaubBis": "Praxis geschlossen bis {datum}",
+    "geschlossen": "Geschlossen"
+  },
+  "fussNotfall": "Im Notfall",
+  "format": {
+    "trenner": "–",
+    "copyright": "© {jahr} Dr. med. Lore Blaas"
+  }
+}

@@ -1,0 +1,22 @@
+---
+import { paras } from '../../lib/praxis.js';
+import start from '../../content/seiten/startseite.json';
+const { behandlungen } = start;
+---
+
+{behandlungen?.liste?.length > 0 && (
+	<section class="row" id="behandlungen">
+		<div class="row-head">
+			<h2>{behandlungen.titel}</h2>
+			{paras(behandlungen.einleitung).map((t) => <p>{t}</p>)}
+		</div>
+		<ul class="plain row-body">
+			{behandlungen.liste.map((b) => (
+				<li class="item">
+					<h3>{b.name}</h3>
+					{b.beschreibung && <p>{b.beschreibung}</p>}
+				</li>
+			))}
+		</ul>
+	</section>
+)}

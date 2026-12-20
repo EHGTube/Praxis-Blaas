@@ -1,0 +1,20 @@
+---
+import { paras, url } from '../../lib/praxis.js';
+import service from '../../content/seiten/service.json';
+---
+
+<section class="row" id="service">
+	<div class="row-head">
+		<h2>{service.titel}</h2>
+		{service.untertitel && <p>{service.untertitel}</p>}
+	</div>
+	<div class="row-body">
+		{service.abschnitte.map((a) => (
+			<article class="item">
+				<h3>{a.titel}</h3>
+				{paras(a.text).map((t) => <p>{t}</p>)}
+				{a.linkText && a.linkZiel && <p><a href={url(a.linkZiel)}>{a.linkText}</a></p>}
+			</article>
+		))}
+	</div>
+</section>

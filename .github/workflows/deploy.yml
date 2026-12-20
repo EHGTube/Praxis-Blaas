@@ -1,0 +1,33 @@
+name: Deploy to GitHub Pages
+
+on:
+  # Every push to master (including saves from Sveltia CMS) rebuilds the site
+  push:
+    branches: [master]
+  # Manual run from the Actions tab
+  workflow_dispatch:
+  # Rebuild on 1 January so the © year and the open/closed fallback stay current
+  schedule:
+    - cron: '0 3 1 1 *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

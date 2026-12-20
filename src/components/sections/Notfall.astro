@@ -1,0 +1,14 @@
+---
+import { emergency, paras } from '../../lib/praxis.js';
+import aktuelles from '../../content/seiten/aktuelles.json';
+---
+
+<section class="row" id="notfall">
+	<div class="row-head">
+		<h2>{aktuelles.notfallTitel}</h2>
+		{paras(aktuelles.notfallText).map((t) => <p>{t}</p>)}
+	</div>
+	<ul class="plain tel-list row-body">
+		{emergency.map((e) => <li><a href={e.href}>{e.phone}</a><span>{e.label}</span></li>)}
+	</ul>
+</section>

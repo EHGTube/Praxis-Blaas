@@ -1,0 +1,20 @@
+{
+  "titel": "Sprechzeiten und Kontakt",
+  "untertitel": "Die Praxis liegt am Watmarkt in der Regensburger Altstadt",
+  "telefonHinweis": "Vertrauliche Informationen senden Sie bitte auf dem Postweg, nicht per E-Mail.",
+  "berufsbezeichnung": "Fachärztin für Psychiatrie und Psychotherapie, verliehen in Deutschland",
+  "kammer": {
+    "name": "Bayerische Landesärztekammer",
+    "url": "https://www.blaek.de/"
+  },
+  "kv": {
+    "name": "Kassenärztliche Vereinigung Bayerns",
+    "url": "https://www.kvb.de/"
+  },
+  "anschriftLabel": "Anschrift",
+  "karteLink": "Auf der Karte anzeigen",
+  "telefonLabel": "Telefon",
+  "berufsbezeichnungLabel": "Berufsbezeichnung",
+  "kammerLabel": "Zuständige Kammer:",
+  "kvLabel": "Kassenärztliche Vereinigung:"
+}

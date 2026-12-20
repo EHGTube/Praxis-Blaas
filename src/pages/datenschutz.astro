@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { paras } from '../lib/praxis.js';
+import seite from '../content/seiten/rechtliches.json';
+---
+
+<Base title={seite.datenschutzTitel}>
+	<header class="page-head"><h1>{seite.datenschutzTitel}</h1></header>
+	<div class="prose">{paras(seite.datenschutz).map((t) => <p>{t}</p>)}</div>
+</Base>

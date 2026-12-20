@@ -1,0 +1,106 @@
+{
+  "praxis": {
+    "name": "Dr. med. Lore Blaas",
+    "titel": "Fachärztin für Psychiatrie und Psychotherapie",
+    "strasse": "Watmarkt 9",
+    "ort": "93047 Regensburg",
+    "telefon": "0941 / 561672",
+    "logo": "/images/logo.jpg"
+  },
+  "sprechzeiten": [
+    {
+      "tag": "Montag",
+      "zeiten": [
+        {
+          "von": "08:00",
+          "bis": "12:00"
+        },
+        {
+          "von": "15:30",
+          "bis": "17:00"
+        }
+      ]
+    },
+    {
+      "tag": "Dienstag",
+      "zeiten": [
+        {
+          "von": "08:00",
+          "bis": "12:00"
+        },
+        {
+          "von": "15:30",
+          "bis": "17:00"
+        }
+      ]
+    },
+    {
+      "tag": "Mittwoch",
+      "zeiten": [
+        {
+          "von": "08:00",
+          "bis": "13:00"
+        }
+      ]
+    },
+    {
+      "tag": "Donnerstag",
+      "zeiten": [
+        {
+          "von": "08:00",
+          "bis": "12:00"
+        },
+        {
+          "von": "15:30",
+          "bis": "17:00"
+        }
+      ]
+    },
+    {
+      "tag": "Freitag",
+      "zeiten": [
+        {
+          "von": "08:00",
+          "bis": "12:00"
+        },
+        {
+          "von": "15:30",
+          "bis": "17:00"
+        }
+      ]
+    },
+    {
+      "tag": "Samstag",
+      "zeiten": []
+    },
+    {
+      "tag": "Sonntag",
+      "zeiten": []
+    }
+  ],
+  "schliesszeit": {
+    "aktiv": true,
+    "von": "2026-12-23",
+    "bis": "2027-01-08",
+    "vertretung": "Praxis Dr. med. E. Mottok",
+    "vertretungTelefon": "0941 / 565216"
+  },
+  "notfall": [
+    {
+      "bezeichnung": "Ärztlicher Bereitschaftsdienst",
+      "telefon": "116 117"
+    },
+    {
+      "bezeichnung": "Bereitschaftspraxis im Krankenhaus der Barmherzigen Brüder",
+      "telefon": "0941 / 3690"
+    },
+    {
+      "bezeichnung": "Zentrale Notaufnahme BKH Neurologie/Psychiatrie",
+      "telefon": "0941 / 5555"
+    },
+    {
+      "bezeichnung": "Notruf bei akuter Lebensgefahr",
+      "telefon": "112"
+    }
+  ]
+}

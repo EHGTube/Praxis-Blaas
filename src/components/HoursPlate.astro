@@ -1,0 +1,70 @@
+---
+// The one rich element: opening hours set like an enamel door plate at the practice entrance
+import { praxis, week, texte, range } from '../lib/praxis.js';
+const t = texte.schild;
+const openDays = week.filter((d) => d.slots.length);
+const closedDays = week.filter((d) => !d.slots.length).map((d) => d.day);
+---
+
+<figure class="plate" aria-labelledby="plate-title">
+	<figcaption>
+		<span class="plate-name">{praxis.name}</span>
+		<span class="plate-sub">{t.untertitel}</span>
+	</figcaption>
+	<h2 id="plate-title" class="plate-title">{t.titel}</h2>
+	<table>
+		<tbody>
+			{openDays.map(({ day, slots, dayIndex }) => (
+				<tr data-day={dayIndex}>
+					<th scope="row" data-heute={` · ${t.heute}`}>{day}</th>
+					<td>{range(slots[0][0], slots[0][1])}</td>
+					<td>{slots[1] ? range(slots[1][0], slots[1][1]) : ''}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+	{closedDays.length > 0 && (
+		<p class="plate-foot">{closedDays.join(closedDays.length === 2 ? ` ${t.und} ` : ', ')} {t.geschlossen}</p>
+	)}
+</figure>
+
+<script>
+	const row = document.querySelector(`.plate tr[data-day="${new Date().getDay()}"]`);
+	row?.classList.add('is-today');
+</script>
+
+<style>
+	/* Colours sampled from the logo: mint facade, sage, sea green, slate spires, teal name */
+	.plate {
+		--mint: #dee8e5;
+		--sage: #b0c9b7;
+		--sea: #92b1a8;
+		--slate: #41504f;
+		--teal: #4d897d;
+		margin: 0;
+		background: var(--mint);
+		color: var(--slate);
+		border-radius: 16px;
+		padding: 32px;
+		/* thin inset rule like the border of an enamel sign */
+		box-shadow: inset 0 0 0 6px var(--mint), inset 0 0 0 7px var(--sea), 0 8px 24px rgb(31 27 22 / 0.06);
+	}
+	figcaption { display: grid; gap: 4px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgb(65 80 79 / 0.16); }
+	/* 24px counts as large text, so the logo teal passes 3:1 here */
+	.plate-name { font-family: var(--font-serif), Georgia, serif; font-size: 24px; line-height: 1.15; color: var(--teal); }
+	.plate-sub { font-size: 13px; }
+	.plate-title { font-family: var(--font-sans), system-ui, sans-serif; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+	table { width: 100%; border-collapse: collapse; font-size: 15px; }
+	th, td { text-align: left; padding: 8px; border-bottom: 1px solid rgb(65 80 79 / 0.12); }
+	th { font-weight: 400; width: 38%; }
+	tr:last-child th, tr:last-child td { border-bottom: 0; }
+	tr.is-today th, tr.is-today td { background: var(--sage); font-weight: 500; border-bottom-color: transparent; }
+	tr.is-today th { border-radius: 8px 0 0 8px; }
+	tr.is-today td:last-child { border-radius: 0 8px 8px 0; }
+	tr.is-today th::after { content: attr(data-heute); font-weight: 400; font-size: 13px; }
+	.plate-foot { margin: 20px 0 0; font-size: 13px; }
+	@media (max-width: 760px) {
+		.plate { padding: 24px; }
+		td:last-child { text-align: right; }
+	}
+</style>

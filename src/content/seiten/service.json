@@ -1,0 +1,16 @@
+{
+  "titel": "Service",
+  "untertitel": "Was Sie zu Beginn der Behandlung erhalten und wie wir Abwesenheiten ankündigen",
+  "abschnitte": [
+    {
+      "titel": "Praxisinformation",
+      "text": "Zu Beginn der Behandlung erhalten Sie bei der Aufnahme Ihrer persönlichen Daten eine ausführliche Praxisinformation."
+    },
+    {
+      "titel": "Urlaub und Kongressreisen",
+      "text": "Abwesenheiten geben wir mindestens 4 Wochen vorher per Aushang und Handzettel bekannt. So können Sie sich darauf einstellen und Ihren Medikamentenbedarf rechtzeitig planen.\n\nAuf dem Handzettel stehen Name, Anschrift und Telefonnummer der Vertretung. Dieselben Angaben hören Sie auch auf unserem Anrufbeantworter.",
+      "linkText": "Aktuelle Schließzeiten",
+      "linkZiel": "#aktuelles"
+    }
+  ]
+}
