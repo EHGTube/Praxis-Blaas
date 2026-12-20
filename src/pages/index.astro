@@ -6,12 +6,12 @@ import Behandlungen from '../components/sections/Behandlungen.astro';
 import Service from '../components/sections/Service.astro';
 import Notfall from '../components/sections/Notfall.astro';
 import Kontakt from '../components/sections/Kontakt.astro';
-import { praxis, texte } from '../lib/praxis.js';
+import { praxis, sections as visible } from '../lib/praxis.js';
 import start from '../content/seiten/startseite.json';
 
-// Order (and visibility) of the sections below the intro comes from the CMS
+// Order and visibility of the sections below the intro come from the CMS (see sections in praxis.js)
 const sections = { aktuelles: Aktuelles, behandlungen: Behandlungen, service: Service, notfall: Notfall, kontakt: Kontakt };
-const order = texte.abschnitte.filter((id) => sections[id]);
+const order = visible.filter((id) => sections[id]);
 ---
 
 <Base>
@@ -50,7 +50,8 @@ const order = texte.abschnitte.filter((id) => sections[id]);
 	.item h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }
 	.item p { color: var(--text-2); }
 	.item p:last-child { margin-bottom: 0; }
-	.notice { margin-bottom: 20px; }
+	.notices { display: grid; gap: 16px; align-content: start; }
+	.notice h3.notice-title { margin: 0; font-family: inherit; }
 	.notice p { margin: 8px 0 0; color: var(--text-2); }
 	.tel-list li:first-child { padding-top: 4px; }
 	.contact h3 { font-family: var(--font-sans), system-ui, sans-serif; font-size: 14px; font-weight: 500; color: var(--muted); }

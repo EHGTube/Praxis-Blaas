@@ -3,16 +3,9 @@
   "untertitel": "Schließzeiten und Vertretung",
   "meldungen": [
     {
+      "kennzeichnung": "Schließzeit",
       "titel": "Praxis geschlossen vom 23.12.2026 – 08.01.2027",
       "text": "Die Vertretung übernimmt die Praxis Dr. med. E. Mottok, Telefon 0941 / 565216. Bitte melden Sie sich dort telefonisch an."
     }
-  ],
-  "schliesszeitLabel": "Schließzeit",
-  "schliesszeitTitel": "Praxis geschlossen vom",
-  "vertretungVor": "Die Vertretung übernimmt die",
-  "vertretungTelefon": "Telefon",
-  "vertretungNach": "Bitte melden Sie sich dort telefonisch an.",
-  "keineHinweise": "Derzeit gibt es keine aktuellen Hinweise.",
-  "notfallTitel": "Notfälle außerhalb der Sprechzeiten",
-  "notfallText": "Wählen Sie die Nummer des ärztlichen Bereitschaftsdienstes oder wenden Sie sich an die Notfallambulanzen der Krankenhäuser in Regensburg."
+  ]
 }

@@ -92,14 +92,13 @@ collections:
               - { name: logo, label: Logo, widget: image, required: false, hint: "Leer lassen = Name als Text" }
 
           - name: schliesszeit
-            label: Schließzeit / Urlaub
+            label: Schließzeit / Urlaub (für die Statuszeile im Kopf)
+            hint: "Während dieser Tage zeigt der Kopf „Praxis geschlossen bis …“ statt „Jetzt geöffnet“. Den sichtbaren Hinweis bitte als Meldung unter Aktuelles eintragen."
             widget: object
             fields:
-              - { name: aktiv, label: Hinweis auf der Website anzeigen, widget: boolean, default: false }
+              - { name: aktiv, label: Schließzeit berücksichtigen, widget: boolean, default: false }
               - { name: von, label: Geschlossen von, widget: datetime, type: date, required: false }
               - { name: bis, label: Geschlossen bis einschließlich, widget: datetime, type: date, required: false }
-              - { name: vertretung, label: Vertretung, widget: string, required: false }
-              - { name: vertretungTelefon, label: Telefon der Vertretung, widget: string, required: false }
 
           - name: sprechzeiten
             label: Sprechzeiten
@@ -160,20 +159,21 @@ collections:
           - { name: untertitel, label: Untertitel, widget: string, required: false }
           - name: meldungen
             label: Meldungen
+            hint: "Ohne Meldungen wird der Abschnitt Aktuelles samt Menüpunkt ausgeblendet."
             widget: list
             required: false
             summary: "{{fields.titel}}"
             fields:
+              - { name: kennzeichnung, label: "Kleine Überschrift (z. B. Schließzeit, Hinweis)", widget: string, required: false }
               - { name: titel, label: Titel, widget: string }
-              - { name: text, label: Text, widget: text, hint: "Leerzeile = neuer Absatz" }
-          - { name: schliesszeitLabel, label: Kleine Überschrift Schließzeit, widget: string }
-          - { name: schliesszeitTitel, label: "Text vor den Daten (z. B. Praxis geschlossen vom)", widget: string }
-          - { name: vertretungVor, label: Text vor dem Namen der Vertretung, widget: string }
-          - { name: vertretungTelefon, label: Wort vor der Telefonnummer der Vertretung, widget: string }
-          - { name: vertretungNach, label: Satz nach der Vertretung, widget: string }
-          - { name: keineHinweise, label: Text wenn es nichts Aktuelles gibt, widget: string }
-          - { name: notfallTitel, label: Überschrift Notfall, widget: string }
-          - { name: notfallText, label: Text Notfall, widget: text }
+              - { name: text, label: Text, widget: text, hint: "Leerzeile = neuer Absatz. Telefonnummern wie 0941 / 565216 werden automatisch anrufbar." }
+
+      - name: notfall
+        label: Notfall
+        file: src/content/seiten/notfall.json
+        fields:
+          - { name: titel, label: Überschrift, widget: string }
+          - { name: text, label: Text, widget: text, hint: "Die Nummern selbst stehen unter Praxisdaten → Notfallnummern." }
 
       - name: kontakt
         label: Kontakt

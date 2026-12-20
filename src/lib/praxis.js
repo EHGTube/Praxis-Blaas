@@ -2,6 +2,8 @@
 // This file only reshapes them for the templates.
 import data from '../content/praxis.json' with { type: 'json' };
 import texte from '../content/allgemein.json' with { type: 'json' };
+import aktuelles from '../content/seiten/aktuelles.json' with { type: 'json' };
+import startseite from '../content/seiten/startseite.json' with { type: 'json' };
 
 export { texte };
 
@@ -41,22 +43,37 @@ export const week = data.sprechzeiten.map(({ tag, zeiten = [] }, i) => ({
 export const hours = [week[6], ...week.slice(0, 6)];
 
 const s = data.schliesszeit;
-// null when no closure is announced
+// Closure dates only drive the header status line; the visible notice is a Meldung. null = none
 export const closure = s?.aktiv && s.von && s.bis
 	? {
 		from: s.von,
 		to: s.bis,
 		label: range(deDate(s.von), deDate(s.bis)),
 		until: deDate(s.bis),
-		deputy: s.vertretung,
-		deputyPhone: s.vertretungTelefon,
-		deputyHref: s.vertretungTelefon ? tel(s.vertretungTelefon) : undefined,
 	}
 	: null;
 
 export const emergency = data.notfall.map(({ bezeichnung, telefon }) => ({ label: bezeichnung, phone: telefon, href: tel(telefon) }));
 
-export const nav = texte.menue.map(({ ziel, text }) => [url(ziel), text]);
+// Sections that actually render, in CMS order; empty ones are skipped (and dropped from the menu)
+const hasContent = {
+	aktuelles: () => (aktuelles.meldungen ?? []).length > 0,
+	behandlungen: () => (startseite.behandlungen?.liste ?? []).length > 0,
+};
+export const sections = texte.abschnitte.filter((id) => hasContent[id]?.() ?? true);
+
+/** Split text so German phone numbers become tel: links: [{ text }, { text, href }] */
+const PHONE = /(\b0\d{2,5}\s?\/\s?\d[\d ]{2,}\d|\b116 ?117\b|\b112\b)/g;
+export const linkify = (text = '') =>
+	text
+		.split(PHONE) // capture group: odd indexes are the matched numbers
+		.map((part, i) => (i % 2 ? { text: part, href: tel(part) } : { text: part }))
+		.filter((p) => p.text);
+
+export const nav = texte.menue
+	// hide menu links to sections that are switched off or empty
+	.filter(({ ziel }) => !ziel.startsWith('/#') || sections.includes(ziel.slice(2)))
+	.map(({ ziel, text }) => [url(ziel), text]);
 
 const pad = (n) => String(n).padStart(2, '0');
 // "bis {zeit} Uhr" + { zeit: '12:00' } -> "bis 12:00 Uhr"
@@ -92,3 +109,4 @@ export function status(now) {
 
 /** CMS text fields -> paragraphs (blank line = new paragraph) */
 export const paras = (text = '') => text.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+
