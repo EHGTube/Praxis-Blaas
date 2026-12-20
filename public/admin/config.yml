@@ -16,6 +16,7 @@ collections:
         file: src/content/allgemein.json
         fields:
           - { name: seitentitel, label: Titel im Browser-Tab, widget: string }
+          - { name: suchmaschinenAusschliessen, label: Vor Suchmaschinen verbergen, widget: boolean, default: true, hint: "An = Google, Bing und die meisten KI-Crawler nehmen die Seite nicht auf. Erst ausschalten, wenn Inhalte und Impressum fertig sind." }
           - name: abschnitte
             label: Reihenfolge der Abschnitte
             hint: "Ziehen zum Umsortieren. Entfernen = Abschnitt ausblenden. Der Einstieg mit Sprechzeiten bleibt immer oben."

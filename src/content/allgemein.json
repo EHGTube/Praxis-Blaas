@@ -1,5 +1,6 @@
 {
   "seitentitel": "Dr. med. Lore Blaas, Psychiatrie und Psychotherapie Regensburg",
+  "suchmaschinenAusschliessen": true,
   "abschnitte": [
     "aktuelles",
     "behandlungen",
