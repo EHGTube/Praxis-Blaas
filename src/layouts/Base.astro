@@ -11,7 +11,14 @@ const { title } = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		{texte.suchmaschinenAusschliessen && <meta name="robots" content="noindex, nofollow" />}
+		{texte.suchmaschinenAusschliessen && (
+			<>
+				<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai" />
+				<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+				<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+				<meta name="referrer" content="no-referrer" />
+			</>
+		)}
 		<link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
 		<title>{title ? `${title} · ${texte.seitentitel}` : texte.seitentitel}</title>
 		<Font cssVariable="--font-sans" preload />
